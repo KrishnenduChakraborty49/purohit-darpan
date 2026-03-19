@@ -10,11 +10,9 @@ import lombok.*;
 public class ScriptureResponse {
     private Long id;
     private String title;
-    private Integer chapter;
-    private Integer verseNumber;
-    private String originalText;
-    private String translation;
-    private String explanation;
-    private String category;
+    private String author;
+    private String description;
+    private String contentPath;    // The path to the PDF file
+    private Long parentId;         // The ID of the parent scripture
 
 }

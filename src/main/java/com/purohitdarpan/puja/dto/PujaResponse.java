@@ -2,6 +2,8 @@ package com.purohitdarpan.puja.dto;
 
 import lombok.*;
 
+import java.util.List;
+
 @Getter
 @Setter
 @Builder
@@ -13,4 +15,5 @@ public class PujaResponse {
     private String description;
     private Double price;
     private String category;
+    private List<String> videoUrls;
 }

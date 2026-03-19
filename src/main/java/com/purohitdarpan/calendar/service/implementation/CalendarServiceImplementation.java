@@ -6,7 +6,6 @@ import com.purohitdarpan.calendar.dto.PanchangResponse;
 import com.purohitdarpan.calendar.entity.CalendarEvent;
 import com.purohitdarpan.calendar.repository.CalendarRepository;
 import com.purohitdarpan.calendar.service.CalendarService;
-import com.purohitdarpan.calendar.service.PanchangApiService;
 import com.purohitdarpan.calendar.service.PanchangService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

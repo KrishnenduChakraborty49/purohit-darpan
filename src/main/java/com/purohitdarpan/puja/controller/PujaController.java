@@ -29,12 +29,12 @@ public class PujaController {
     private final PujaService pujaService;
     private final FileStorageService fileStorageService;
     private final PujaRepository pujaRepository;
-    @PostMapping
+    @PostMapping(value = "/create-with-resources", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<PujaResponse> createPuja(
-            @RequestBody PujaRequest request) {
+            @RequestPart("puja") PujaRequest request,
+            @RequestPart("book") MultipartFile book) throws IOException {
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(pujaService.createPuja(request));
+        return ResponseEntity.ok(pujaService.createPujaWithResources(request, book));
     }
 
     @GetMapping

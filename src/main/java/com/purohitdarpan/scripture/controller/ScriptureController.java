@@ -3,6 +3,7 @@ package com.purohitdarpan.scripture.controller;
 import com.purohitdarpan.scripture.dto.ScriptureRequest;
 import com.purohitdarpan.scripture.dto.ScriptureResponse;
 import com.purohitdarpan.scripture.service.ScriptureService;
+import com.purohitdarpan.scripture.service.WikisourceFetcherService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ScriptureController {
     private final ScriptureService scriptureService;
-
+    private final WikisourceFetcherService importerService;
     // 🔐 ADMIN ONLY
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
@@ -47,5 +48,24 @@ public class ScriptureController {
 
         scriptureService.deleteScripture(id);
         return ResponseEntity.ok("Deleted successfully");
+    }
+    // Inside ScriptureController.java
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/import-mahabharat")
+    public ResponseEntity<String> importMahabharat(@RequestParam String parvaName) {
+        String wikiTitle = switch (parvaName) {
+            // This is the most common path for Kashiram Das's version
+            case "Adi Parva" -> "মহাভারত/কাশীরাম দাস/আদিপর্ব";
+            case "Sabha Parva" -> "মহাভারত/কাশীরাম দাস/সভাপর্ব";
+            default -> null;
+        };
+
+        if (wikiTitle == null) {
+            return ResponseEntity.badRequest().body("Invalid Parva name provided.");
+        }
+
+        // CHANGE THIS LINE: Match the name in WikisourceFetcherService
+        String result = importerService.fetchAndSaveMahabharat(wikiTitle, parvaName);
+        return ResponseEntity.ok(result);
     }
 }

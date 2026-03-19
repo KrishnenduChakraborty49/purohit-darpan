@@ -3,37 +3,37 @@ package com.purohitdarpan.scripture.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "scriptures")
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class Scripture {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String title;
+    @Column(nullable = false)
+    private String title; // e.g., "Mahabharat" or "Adi Parva"
 
-    private Integer chapter;
+    private String author;
 
-    private Integer verseNumber;
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-    @Column(length = 5000)
-    private String originalText;
+    @Column(name = "content_path")
+    private String contentPath;
 
-    @Column(length = 5000)
-    private String translation;
+    // New: Link to the main book
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    private Scripture parentScripture;
 
-    @Column(length = 5000)
-    private String explanation;
-
-    private String category;
-
-    private LocalDateTime createdAt;
+    // New: List of all Parvas/Chapters for this book
+    @OneToMany(mappedBy = "parentScripture", cascade = CascadeType.ALL)
+    private List<Scripture> subSections;
 }

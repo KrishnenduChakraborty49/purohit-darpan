@@ -10,11 +10,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ScriptureRequest {
-    private String title;
-    private Integer chapter;
-    private Integer verseNumber;
-    private String originalText;
-    private String translation;
-    private String explanation;
-    private String category;
+    private String title;          // e.g., "Adi Parva"
+    private String author;         // e.g., "Ved Vyas"
+    private String description;    // Brief about this specific part
+    private Long parentId;
 }

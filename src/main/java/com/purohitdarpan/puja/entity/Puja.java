@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name="pujas")
@@ -30,4 +31,9 @@ public class Puja {
 
     @Column(name = "ebook_path")
     private String ebookPath;
+
+    @ElementCollection
+    @CollectionTable(name = "puja_videos", joinColumns = @JoinColumn(name = "puja_id"))
+    @Column(name = "video_url")
+    private List<String> videoUrls;
 }
